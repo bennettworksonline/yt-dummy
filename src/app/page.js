@@ -1,66 +1,50 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{
+      minHeight: '80vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center',
+      padding: '0 20px'
+    }}>
+      <div className="glass-panel" style={{ padding: '60px', maxWidth: '800px', width: '100%' }}>
+        <h1 style={{ fontSize: '3.5rem', fontWeight: 'bold', marginBottom: '24px', background: 'linear-gradient(to right, #fff, #aaa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          Broadcast Yourself.
+        </h1>
+        <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px' }}>
+          A premium, personal video management platform. Upload, organize, and watch your favorite moments in a stunning glassmorphism interface.
+        </p>
+        <div style={{ display: 'flex', gap: '20px', justifyContent: 'center' }}>
+          <Link href="/login" className="btn btn-primary" style={{ padding: '16px 32px', fontSize: '1.1rem' }}>
+            Get Started
+          </Link>
+          <Link href="/dashboard" className="btn btn-ghost" style={{ padding: '16px 32px', fontSize: '1.1rem', border: '1px solid var(--glass-border)' }}>
+            Go to Dashboard
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div style={{ marginTop: '60px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '40px', width: '100%', maxWidth: '1000px' }}>
+        <div className="glass" style={{ padding: '24px', borderRadius: 'var(--radius-md)' }}>
+          <div style={{ fontSize: '2rem', marginBottom: '16px' }}>🚀</div>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '8px' }}>Fast Uploads</h3>
+          <p style={{ color: 'var(--text-secondary)' }}>Instantly upload and manage your video library.</p>
         </div>
-      </main>
+        <div className="glass" style={{ padding: '24px', borderRadius: 'var(--radius-md)' }}>
+          <div style={{ fontSize: '2rem', marginBottom: '16px' }}>✨</div>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '8px' }}>Premium Design</h3>
+          <p style={{ color: 'var(--text-secondary)' }}>Experience a beautiful, modern glassmorphism interface.</p>
+        </div>
+        <div className="glass" style={{ padding: '24px', borderRadius: 'var(--radius-md)' }}>
+          <div style={{ fontSize: '2rem', marginBottom: '16px' }}>🔒</div>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '8px' }}>Private & Secure</h3>
+          <p style={{ color: 'var(--text-secondary)' }}>Your videos are stored locally and secure.</p>
+        </div>
+      </div>
     </div>
   );
 }
